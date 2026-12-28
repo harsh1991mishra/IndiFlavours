@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IndiFlavours | North Indian, Chinese & Tandoor — Sector 35, Noida</title>
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://google.com" async defer></script>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -52,7 +53,7 @@
       <!-- LOGO MATCHING SHOP BOARD -->
       <a href="#" onclick="switchView('store')" class="flex items-center gap-3 group">
         <div class="w-12 h-12 rounded-xl bg-brand-cream border-2 border-brand-crimson flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-          <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://w3.org">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="#8B1E24" stroke-width="3.5" fill="#FDF8F2"/>
             <polygon points="32,11 49,21 49,43 32,53 15,43 15,21" stroke="#D99B26" stroke-width="2" fill="none"/>
             <path d="M32 20C32 20 24 27 24 34C24 38.4 27.6 42 32 42C36.4 42 40 38.4 40 34C40 27 32 20 32 20Z" fill="#8B1E24"/>
@@ -111,10 +112,10 @@
             <a href="#menuSection" class="px-6 py-3 rounded-xl bg-brand-gold text-brand-ink font-bold text-sm hover:bg-brand-goldLight transition shadow-lg">
               Order Direct Now
             </a>
-            <a href="https://www.swiggy.com/city/noida-1/indiflavours-sector-35-golf-course-rest1095556" target="_blank" class="px-5 py-3 rounded-xl bg-white/10 border border-white/25 text-white font-semibold text-sm hover:bg-white/20 transition">
+            <a href="https://www.swiggy.com/city/noida-1/indiflavours-sector-35-golf-course-rest1095556" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-white/10 border border-white/25 text-white font-semibold text-sm hover:bg-white/20 transition">
               Order on Swiggy ↗
             </a>
-            <a href="https://www.zomato.com/ncr/indiflavours-sector-34-noida" target="_blank" class="px-5 py-3 rounded-xl bg-white/10 border border-white/25 text-white font-semibold text-sm hover:bg-white/20 transition">
+            <a href="https://www.zomato.com/ncr/indiflavours-sector-34-noida" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-white/10 border border-white/25 text-white font-semibold text-sm hover:bg-white/20 transition">
               Order on Zomato ↗
             </a>
           </div>
@@ -144,7 +145,7 @@
           </ul>
           <div class="mt-5 pt-3 border-t border-brand-gold/30 flex items-center justify-between text-xs text-brand-ink/75">
             <span>🚚 Free Delivery in Sector 34, 35 & 53</span>
-            <a href="https://wa.me" target="_blank" class="text-green-700 font-bold hover:underline">WhatsApp Us</a>
+            <a href="https://wa.me/917303999602" target="_blank" rel="noopener noreferrer" class="text-green-700 font-bold hover:underline">WhatsApp Us</a>
           </div>
         </div>
       </div>
@@ -178,3 +179,233 @@
         <button onclick="openManualOrderModal()" class="px-4 py-2 rounded-lg bg-brand-crimson text-white text-xs font-bold hover:bg-brand-dark">+ Log Swiggy / Zomato Order</button>
         <button onclick="logoutAdmin()" class="px-4 py-2 rounded-lg bg-white/10 text-white text-xs font-semibold hover:bg-white/20">Exit Admin</button>
       </div>
+    </div>
+  </section>
+
+  <!-- CART DRAWER -->
+  <aside id="cartDrawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-md translate-x-full bg-brand-cream shadow-2xl transition-transform duration-300" aria-hidden="true" aria-label="Shopping cart">
+    <div class="h-full flex flex-col">
+      <div class="flex items-center justify-between px-6 py-5 border-b border-brand-gold/30">
+        <h2 class="font-serif text-2xl font-bold text-brand-crimson">Your Cart</h2>
+        <button type="button" onclick="toggleCart()" class="w-9 h-9 rounded-full border border-brand-gold/50 text-xl" aria-label="Close cart">&times;</button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-6"></div>
+      <div class="border-t border-brand-gold/30 p-6">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-semibold">Total</span>
+          <strong id="cartTotal" class="text-xl text-brand-crimson">₹0</strong>
+        </div>
+        <button type="button" onclick="checkout()" class="w-full rounded-lg bg-brand-crimson px-5 py-3 font-bold text-white hover:bg-brand-dark transition">
+          Order via WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+  <button id="cartBackdrop" type="button" onclick="toggleCart()" class="fixed inset-0 z-40 hidden bg-brand-ink/50" aria-label="Close cart"></button>
+
+  <!-- AUTH MODAL -->
+  <dialog id="authModal" class="w-[calc(100%-2rem)] max-w-md rounded-2xl border-0 bg-brand-cream p-0 shadow-2xl">
+    <form method="dialog" class="p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="font-serif text-2xl font-bold text-brand-crimson">Login / Sign Up</h2>
+        <button value="close" class="text-2xl" aria-label="Close">&times;</button>
+      </div>
+      <label class="block text-sm font-semibold mb-2" for="authPhone">Mobile number</label>
+      <input id="authPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full rounded-lg border border-brand-gold/50 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-brand-gold">
+      <button value="submit" class="mt-4 w-full rounded-lg bg-brand-crimson px-5 py-3 font-bold text-white">Continue</button>
+    </form>
+  </dialog>
+
+  <!-- TRACK ORDER MODAL -->
+  <dialog id="trackModal" class="w-[calc(100%-2rem)] max-w-md rounded-2xl border-0 bg-brand-cream p-0 shadow-2xl">
+    <form method="dialog" class="p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="font-serif text-2xl font-bold text-brand-crimson">Track Your Order</h2>
+        <button value="close" class="text-2xl" aria-label="Close">&times;</button>
+      </div>
+      <label class="block text-sm font-semibold mb-2" for="trackId">Order ID</label>
+      <input id="trackId" name="orderId" required placeholder="Enter order ID" class="w-full rounded-lg border border-brand-gold/50 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-brand-gold">
+      <button value="submit" class="mt-4 w-full rounded-lg bg-brand-crimson px-5 py-3 font-bold text-white">Track Order</button>
+    </form>
+  </dialog>
+
+  <!-- ADMIN MODAL -->
+  <dialog id="adminModal" class="w-[calc(100%-2rem)] max-w-md rounded-2xl border-0 bg-brand-cream p-0 shadow-2xl">
+    <form method="dialog" class="p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="font-serif text-2xl font-bold text-brand-crimson">Admin Login</h2>
+        <button value="close" class="text-2xl" aria-label="Close">&times;</button>
+      </div>
+      <label class="block text-sm font-semibold mb-2" for="adminPin">Admin PIN</label>
+      <input id="adminPin" name="pin" type="password" inputmode="numeric" required class="w-full rounded-lg border border-brand-gold/50 bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-brand-gold">
+      <button type="button" onclick="loginAdmin()" class="mt-4 w-full rounded-lg bg-brand-ink px-5 py-3 font-bold text-brand-goldLight">Continue</button>
+    </form>
+  </dialog>
+
+  <!-- MANUAL ORDER MODAL -->
+  <dialog id="manualOrderModal" class="w-[calc(100%-2rem)] max-w-md rounded-2xl border-0 bg-brand-cream p-0 shadow-2xl">
+    <form method="dialog" class="p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="font-serif text-xl font-bold text-brand-crimson">Log Marketplace Order</h2>
+        <button value="close" class="text-2xl" aria-label="Close">&times;</button>
+      </div>
+      <label class="block text-sm font-semibold mb-2" for="manualPlatform">Platform</label>
+      <select id="manualPlatform" class="w-full rounded-lg border border-brand-gold/50 bg-white px-4 py-3">
+        <option>Swiggy</option>
+        <option>Zomato</option>
+      </select>
+      <label class="block text-sm font-semibold mb-2 mt-4" for="manualOrderId">Order ID</label>
+      <input id="manualOrderId" required class="w-full rounded-lg border border-brand-gold/50 bg-white px-4 py-3">
+      <button value="submit" class="mt-4 w-full rounded-lg bg-brand-crimson px-5 py-3 font-bold text-white">Save Order</button>
+    </form>
+  </dialog>
+
+  <footer class="mt-auto bg-brand-ink text-brand-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-serif text-xl font-bold text-brand-goldLight">IndiFlavours</p>
+      <p class="text-sm text-brand-cream/75">&copy; <span id="currentYear"></span> IndiFlavours. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuItems = [
+      { id: 1, name: 'Dal Makhani', category: 'North Indian', price: 160, description: 'Creamy slow-cooked black lentils.' },
+      { id: 2, name: 'Rara Chicken', category: 'North Indian', price: 240, description: "Chef's signature chicken curry." },
+      { id: 3, name: 'Kadhai Paneer', category: 'North Indian', price: 160, description: 'Paneer cooked with peppers and kadhai spices.' },
+      { id: 4, name: 'Rajma Masala & Rice Bowl', category: 'Bowls', price: 60, description: 'Rajma masala served with steamed rice.' },
+      { id: 5, name: 'Chicken Fried Rice', category: 'Chinese', price: 180, description: 'Wok-tossed rice with chicken and vegetables.' },
+      { id: 6, name: 'Paneer Tikka', category: 'Tandoor', price: 200, description: 'Charred paneer with aromatic spices.' }
+    ];
+
+    let activeCategory = 'All';
+    let cart = [];
+
+    function switchView(view) {
+      document.getElementById('storeView').classList.toggle('hidden', view !== 'store');
+      document.getElementById('adminView').classList.toggle('hidden', view !== 'admin');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAuthModal() {
+      document.getElementById('authModal').showModal();
+    }
+
+    function openTrackModal() {
+      document.getElementById('trackModal').showModal();
+    }
+
+    function openAdminModal() {
+      document.getElementById('adminModal').showModal();
+    }
+
+    function openManualOrderModal() {
+      document.getElementById('manualOrderModal').showModal();
+    }
+
+    function loginAdmin() {
+      document.getElementById('adminModal').close();
+      switchView('admin');
+    }
+
+    function logoutAdmin() {
+      switchView('store');
+    }
+
+    function fetchAdminData() {
+      alert('Google Sheet sync is not configured yet.');
+    }
+
+    function renderCategories() {
+      const categories = ['All', ...new Set(menuItems.map(item => item.category))];
+      document.getElementById('categoryTabs').innerHTML = categories.map(category => `
+        <button type="button" onclick="setCategory('${category}')" class="px-4 py-2 rounded-full border text-sm font-semibold transition ${activeCategory === category ? 'bg-brand-crimson text-white border-brand-crimson' : 'border-brand-gold/50 text-brand-ink hover:bg-brand-sand'}">
+          ${category}
+        </button>
+      `).join('');
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      renderCategories();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const visibleItems = activeCategory === 'All' ? menuItems : menuItems.filter(item => item.category === activeCategory);
+      document.getElementById('menuGrid').innerHTML = visibleItems.map(item => `
+        <article class="rounded-2xl border border-brand-gold/30 bg-white p-5 shadow-sm">
+          <div class="mb-4 flex items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-crimson">${item.category}</span>
+              <h3 class="mt-1 font-serif text-xl font-bold">${item.name}</h3>
+            </div>
+            <strong class="text-brand-crimson">₹${item.price}</strong>
+          </div>
+          <p class="min-h-10 text-sm text-brand-ink/70">${item.description}</p>
+          <button type="button" onclick="addToCart(${item.id})" class="mt-5 w-full rounded-lg border border-brand-crimson px-4 py-2.5 text-sm font-bold text-brand-crimson hover:bg-brand-crimson hover:text-white transition">
+            Add to Cart
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = menuItems.find(menuItem => menuItem.id === id);
+      const existing = cart.find(cartItem => cartItem.id === id);
+      if (existing) existing.quantity += 1;
+      else cart.push({ ...item, quantity: 1 });
+      renderCart();
+      document.getElementById('cartCount').textContent = cart.reduce((total, cartItem) => total + cartItem.quantity, 0);
+    }
+
+    function changeQuantity(id, change) {
+      const item = cart.find(cartItem => cartItem.id === id);
+      if (!item) return;
+      item.quantity += change;
+      if (item.quantity <= 0) cart = cart.filter(cartItem => cartItem.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const count = cart.reduce((total, item) => total + item.quantity, 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = `₹${cart.reduce((total, item) => total + item.price * item.quantity, 0)}`;
+      document.getElementById('cartItems').innerHTML = cart.length ? cart.map(item => `
+        <div class="mb-4 flex items-center justify-between gap-4 border-b border-brand-gold/20 pb-4">
+          <div>
+            <strong>${item.name}</strong>
+            <div class="text-sm text-brand-ink/70">₹${item.price} each</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeQuantity(${item.id}, -1)" class="h-8 w-8 rounded-full border">−</button>
+            <span class="w-5 text-center">${item.quantity}</span>
+            <button type="button" onclick="changeQuantity(${item.id}, 1)" class="h-8 w-8 rounded-full border">+</button>
+          </div>
+        </div>
+      `).join('') : '<p class="text-brand-ink/70">Your cart is empty.</p>';
+    }
+
+    function toggleCart() {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartBackdrop');
+      const isOpen = drawer.getAttribute('aria-hidden') === 'false';
+      drawer.setAttribute('aria-hidden', String(isOpen));
+      drawer.classList.toggle('translate-x-full', isOpen);
+      backdrop.classList.toggle('hidden', isOpen);
+    }
+
+    function checkout() {
+      if (!cart.length) return;
+      const lines = cart.map(item => `${item.quantity} x ${item.name} - ₹${item.price * item.quantity}`);
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const message = `Hello IndiFlavours, I'd like to order:\n\n${lines.join('\n')}\n\nTotal: ₹${total}`;
+      window.open(`https://wa.me/917303999602?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    renderCategories();
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
